@@ -1,0 +1,55 @@
+:root {
+  --paper: #eef3f5; --card: #ffffff; --ink: #14212b; --muted: #5d6f7b;
+  --sea: #17717f; --sea-dark: #0f5560; --line: #d3dde3; --owe: #c8402a; --get: #1f7a4d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0f1a21; --card: #17252e; --ink: #e8eff3; --muted: #8fa3b0;
+    --sea: #4fb3c4; --sea-dark: #7ccad8; --line: #2a3b46; --owe: #ff7a63; --get: #5fd09a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Familjen Grotesk", system-ui, sans-serif; }
+.shell { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+.side { padding: 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+.side h1 { margin: 0; font-size: 1.7rem; letter-spacing: -.02em; }
+.main { padding: 32px; max-width: 860px; width: 100%; }
+.trips { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.trips button { width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); color: var(--ink); cursor: pointer; display: grid; font: inherit; }
+.trips button span { color: var(--muted); font-size: .85rem; }
+.trips button.on { border-color: var(--sea); box-shadow: inset 4px 0 0 var(--sea); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; margin: 16px 0; }
+.card h3 { margin: 0; }
+input, select, button { font: inherit; color: var(--ink); }
+input, select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); width: 100%; }
+button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; }
+button.primary { background: var(--sea); color: #fff; border-color: var(--sea); font-weight: 700; }
+button.primary:hover { background: var(--sea-dark); }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.row, .inline { display: flex; gap: 8px; } .inline { margin: 16px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.people { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; }
+.chip input { width: auto; } .chip input[type=number] { width: 90px; padding: 4px 8px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+.head h2 { margin: 0; font-size: 2.2rem; letter-spacing: -.03em; line-height: 1.1; }
+.total { text-align: right; } .total span { display: block; color: var(--muted); font-size: .85rem; }
+.total strong { font-size: 1.8rem; }
+.tabs { display: flex; gap: 4px; margin: 20px 0 8px; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; text-transform: capitalize; }
+.tabs button.on { border-color: var(--sea); font-weight: 700; }
+.expenses { list-style: none; margin: 8px 0 24px; padding: 0; }
+.expenses li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.expenses li div { display: grid; }
+.amt { font-weight: 700; display: flex; gap: 12px; align-items: center; }
+.amt.owe { color: var(--owe); } .amt.get { color: var(--get); }
+.muted { color: var(--muted); } .empty { margin-top: 20vh; text-align: center; }
+.error { background: color-mix(in srgb, var(--owe) 15%, transparent); border: 1px solid var(--owe); padding: 10px 14px; border-radius: 8px; }
+.link { border: 0; background: none; padding: 0; text-decoration: underline; font-size: .85rem; } .danger { color: var(--owe); }
+.bar { display: grid; grid-template-columns: 100px 1fr 110px; gap: 12px; align-items: center; margin: 8px 0; }
+.bar div { background: var(--line); border-radius: 99px; height: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--sea); } .bar b { text-align: right; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; } .side { border-right: 0; border-bottom: 1px solid var(--line); }
+  .main { padding: 20px; } .head { flex-direction: column; align-items: start; } .total { text-align: left; }
+}
